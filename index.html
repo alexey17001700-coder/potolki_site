@@ -677,7 +677,7 @@
 
   /* --- вращение --- */
   function spin() {
-    if (spinning) { return; }
+    if (spinning || bonusActive) { return; }
 
     var bet = BETS[betIndex];
     if (balance < bet) {
