@@ -1323,8 +1323,8 @@ var elMusic = document.getElementById('music');
         elBigWinNum.classList.add('pop');
         setTimeout(function () { elBigWinNum.classList.remove('pop'); }, 360);
         sfxCoin();
-        spawnSparks(target >= 50000 ? 26 : 16);
-        spawnCoins(target >= 50000 ? 14 : 8);
+        spawnSparks(target >= 50000 ? 90 : 50);
+        spawnCoins(target >= 50000 ? 22 : 12);
         bwPauseFn = nextStop;
         bwPauseTimer = setTimeout(nextStop, 1200);
       }
