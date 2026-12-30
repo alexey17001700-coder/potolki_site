@@ -791,13 +791,97 @@
   elBetUp.addEventListener('click', function () { changeBet(1); });
 
   elRefill.addEventListener('click', function () {
-    if (spinning) { return; }
+    if (spinning || bonusActive) { return; }
     balance += 500;
     saveBalance();
     updateHUD(true);
     setMsg('💰 +500 фишек на баланс!', 'win');
+    sfxWin();
   });
 
+  /* --- бонусная игра --- */
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function openBonus(bet) {
+    bonusActive = true;
+    bonusBet = bet;
+    bonusSum = 0;
+    bonusLeft = 3;
+
+    elChests.innerHTML = '';
+    var pool = shuffle(CHEST_MULTS.slice()).slice(0, 3);
+
+    for (var i = 0; i < 3; i++) {
+      var btn = document.createElement('button');
+      btn.className = 'chest';
+      btn.type = 'button';
+      btn.textContent = '🎁';
+      btn.setAttribute('data-mult', String(pool[i]));
+      btn.addEventListener('click', onChestClick);
+      elChests.appendChild(btn);
+    }
+
+    elBonusTotal.textContent = 'Собрано: ×0';
+    elTakeBonus.disabled = true;
+    elTakeBonus.textContent = 'ЗАБРАТЬ 0 🪙';
+    elBonus.classList.add('show');
+  }
+
+  function onChestClick(ev) {
+    var btn = ev.currentTarget;
+    if (!bonusActive || btn.classList.contains('opened')) { return; }
+
+    var mult = parseInt(btn.getAttribute('data-mult'), 10);
+    btn.classList.add('opened');
+    btn.textContent = '×' + mult;
+
+    bonusSum += mult;
+    bonusLeft -= 1;
+    sfxChest();
+
+    elBonusTotal.textContent = 'Собрано: ×' + bonusSum;
+    elTakeBonus.textContent = 'ЗАБРАТЬ ' + fmt(bonusBet * bonusSum) + ' 🪙';
+
+    if (bonusLeft === 0) {
+      elTakeBonus.disabled = false;
+      sfxWin();
+    }
+  }
+
+  function takeBonus() {
+    if (!bonusActive || bonusLeft > 0) { return; }
+    var total = bonusBet * bonusSum;
+    balance += total;
+    saveBalance();
+    updateHUD(true);
+    setMsg('🎁 Бонус: +' + fmt(total) + ' 🪙 (×' + bonusSum + ' от ставки)', 'win');
+    sfxJackpot();
+
+    bonusActive = false;
+    elBonus.classList.remove('show');
+  }
+
+  elTakeBonus.addEventListener('click', takeBonus);
+
+  /* --- переключатель звука --- */
+  function renderSound() {
+    elSound.textContent = soundOn ? '🔊 Звук: вкл' : '🔇 Звук: выкл';
+  }
+
+  elSound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem('neon_slots_sound', soundOn ? '1' : '0'); } catch (e) {}
+    renderSound();
+    if (soundOn) { sfxClick(); }
+  });
+
+  renderSound();
   updateHUD(false);
 })();
 </script>
