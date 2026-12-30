@@ -541,6 +541,81 @@
 
   .btn-take:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
 
+  /* ===== КРУПНЫЙ ВЫИГРЫШ ===== */
+  .bigwin {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bigwin.show { display: flex; }
+
+  .bigwin-num {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 0 12px;
+    color: #b8c0cc;
+    text-shadow: 0 0 18px rgba(184, 192, 204, 0.7);
+  }
+
+  .bigwin-num.t0 { color: #b8c0cc; text-shadow: 0 0 18px rgba(184, 192, 204, 0.75); }
+  .bigwin-num.t1 { color: #d8e2ee; text-shadow: 0 0 22px rgba(216, 226, 238, 0.85); }
+  .bigwin-num.t2 { color: #e0a05a; text-shadow: 0 0 24px rgba(224, 160, 90, 0.9); }
+  .bigwin-num.t3 { color: #ffc44d; text-shadow: 0 0 28px rgba(255, 196, 77, 0.95); }
+  .bigwin-num.t4 {
+    color: #ffd24a;
+    text-shadow: 0 0 26px rgba(255, 210, 74, 1), 0 0 60px rgba(255, 160, 0, 0.85);
+    animation: goldPulse 0.9s ease-in-out infinite alternate;
+  }
+
+  @keyframes goldPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+  }
+
+  .bigwin-num.pop { animation: numPop 0.35s ease-out; }
+
+  @keyframes numPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  .coin {
+    position: absolute;
+    top: -40px;
+    font-size: 26px;
+    animation: coinFall linear forwards;
+    will-change: transform;
+  }
+
+  @keyframes coinFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+  }
+
+  .spark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd24a;
+    box-shadow: 0 0 12px #ffd24a;
+    animation: sparkFly 0.75s ease-out forwards;
+  }
+
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+  }
+
   @media (max-width: 380px) {
     .title { font-size: 22px; letter-spacing: 2px; }
     .reel { font-size: 38px; }
