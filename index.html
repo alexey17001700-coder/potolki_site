@@ -1308,7 +1308,7 @@ var elMusic = document.getElementById('music');
   elBetUp.addEventListener('click', function () { changeBet(1); });
 
   elRefill.addEventListener('click', function () {
-    if (spinning || bonusActive) { return; }
+    if (spinning || bonusActive || bigWinActive) { return; }
     balance += 500;
     saveBalance();
     updateHUD(true);
