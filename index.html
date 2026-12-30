@@ -657,6 +657,43 @@ var elMusic = document.getElementById('music');
     tone(1000, 0.12, 'triangle', 0.06, 0.07);
   }
 
+  /* --- тики перебора символов во время вращения --- */
+  var tickTimer = null;
+  function sfxTick() { tone(1250, 0.03, 'square', 0.028); }
+  function startTicks() {
+    stopTicks();
+    tickTimer = setInterval(sfxTick, 95);
+  }
+  function stopTicks() {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+  }
+
+  /* --- фоновая музыка (зацикленная мелодия, Web Audio) --- */
+  var musicOn = true;
+  try {
+    if (localStorage.getItem('neon_slots_music') === '0') { musicOn = false; }
+  } catch (e) {}
+  var musicTimer = null;
+  var musicStep = 0;
+  var MUSIC_BASS = [110, 110, 146.83, 110, 130.81, 110, 164.81, 146.83];
+  var MUSIC_LEAD = [440, 523.25, 659.25, 523.25, 587.33, 440, 493.88, 659.25];
+
+  function musicBeat() {
+    if (!musicOn || !soundOn) { return; }
+    var i = musicStep % 8;
+    tone(MUSIC_BASS[i], 0.24, 'triangle', 0.022);
+    tone(MUSIC_LEAD[i], 0.14, 'square', 0.010, 0.02);
+    musicStep++;
+  }
+  function startMusic() {
+    if (musicTimer || !musicOn || !soundOn) { return; }
+    musicBeat();
+    musicTimer = setInterval(musicBeat, 260);
+  }
+  function stopMusic() {
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+  }
+
   function jackpotValue() {
     return BETS[betIndex] * JACKPOT_MULT;
   }
