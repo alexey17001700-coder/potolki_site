@@ -1076,7 +1076,7 @@ var elMusic = document.getElementById('music');
 
   /* --- вращение --- */
   function spin() {
-    if (spinning || bonusActive) { return; }
+    if (spinning || bonusActive || bigWinActive) { return; }
 
     var bet = BETS[betIndex];
     if (balance < bet) {
