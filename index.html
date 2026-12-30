@@ -410,6 +410,85 @@
     color: rgba(190, 220, 240, 0.8);
   }
 
+  /* ===== Настройки выпадения ===== */
+  .settings-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .settings-row label {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(190, 220, 240, 0.85);
+    letter-spacing: 0.5px;
+  }
+
+  .settings-row input {
+    width: 78px;
+    height: 34px;
+    text-align: center;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--neon);
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.45);
+    border-radius: 9px;
+    outline: none;
+  }
+
+  .settings-row input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 210, 74, 0.4);
+  }
+
+  .settings-chance {
+    width: 46px;
+    text-align: right;
+    font-size: 10px;
+    color: rgba(255, 210, 74, 0.85);
+  }
+
+  .settings-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-settings {
+    height: 42px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--neon);
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.55);
+  }
+
+  .btn-settings.gold {
+    color: #1a1200;
+    background: linear-gradient(180deg, #ffe27a, #ffb400);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .btn-settings.wide {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .settings-note {
+    font-size: 10px;
+    line-height: 1.4;
+    color: rgba(150, 180, 200, 0.7);
+    margin: 10px 0 0;
+  }
+
   .chests {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
