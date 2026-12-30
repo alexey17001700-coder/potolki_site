@@ -1077,14 +1077,20 @@ var elMusic = document.getElementById('music');
   } catch (e) {}
   var musicTimer = null;
   var musicStep = 0;
-  var MUSIC_BASS = [110, 110, 146.83, 110, 130.81, 110, 164.81, 146.83];
-  var MUSIC_LEAD = [440, 523.25, 659.25, 523.25, 587.33, 440, 493.88, 659.25];
+  var MUSIC_BASS = [130.81, 130.81, 164.81, 130.81, 174.61, 130.81, 196, 164.81,
+                    130.81, 130.81, 164.81, 130.81, 220, 196, 174.61, 164.81];
+  var MUSIC_LEAD = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33,
+                    523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25, 587.33];
+  var MUSIC_CHORD = [329.63, 392, 329.63, 392, 349.23, 392, 329.63, 392,
+                     329.63, 392, 329.63, 392, 440, 392, 349.23, 392];
 
   function musicBeat() {
     if (!musicOn || !soundOn) { return; }
-    var i = musicStep % 8;
-    tone(MUSIC_BASS[i], 0.24, 'triangle', 0.022);
-    tone(MUSIC_LEAD[i], 0.14, 'square', 0.010, 0.02);
+    var i = musicStep % 16;
+    tone(MUSIC_BASS[i], 0.20, 'triangle', 0.026);
+    tone(MUSIC_CHORD[i], 0.16, 'sawtooth', 0.009, 0.01);
+    tone(MUSIC_LEAD[i], 0.13, 'square', 0.011, 0.02);
+    if (i % 2 === 0) { tone(3200, 0.03, 'square', 0.006); }
     musicStep++;
   }
   function startMusic() {
