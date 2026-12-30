@@ -555,6 +555,24 @@
 
   .bigwin.show { display: flex; }
 
+  .bigwin-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 42px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgba(255, 210, 74, 0.8);
+    text-shadow: 0 0 12px rgba(255, 210, 74, 0.6);
+    animation: hintBlink 1.1s ease-in-out infinite alternate;
+  }
+
+  @keyframes hintBlink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
   .bigwin-num {
     font-size: 44px;
     font-weight: 900;
