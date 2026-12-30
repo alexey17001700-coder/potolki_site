@@ -733,6 +733,8 @@ var elMusic = document.getElementById('music');
     updateHUD(false);
     setMsg('🎲 Барабаны крутятся...', '');
     sfxClick();
+    startTicks();
+    startMusic();
 
     var result = [rnd(), rnd(), rnd()];
     var delays = [650, 1050, 1450];
