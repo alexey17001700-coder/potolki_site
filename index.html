@@ -1202,6 +1202,9 @@ var elMusic = document.getElementById('music');
   var bigWinActive = false;
   var elBigWin = document.getElementById('bigwin');
   var elBigWinNum = document.getElementById('bigwinNum');
+  var bwFinishGrow = null;   // досрочно докрутить текущий рост
+  var bwPauseTimer = null;   // таймер паузы между остановками
+  var bwPauseFn = null;      // что вызвать после паузы
 
   function tierFor(v) {
     if (v >= 50000) { return 4; }
