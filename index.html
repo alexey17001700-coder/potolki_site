@@ -1250,23 +1250,26 @@ var elMusic = document.getElementById('music');
     var rect = elBigWinNum.getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
+    var colors = ['#ffd24a', '#fff3b0', '#ffb347', '#ffe98a', '#ffffff'];
     for (var i = 0; i < count; i++) {
       (function () {
         var s = document.createElement('div');
         s.className = 'spark';
         var ang = Math.random() * Math.PI * 2;
-        var dist = 90 + Math.random() * 220;
-        var color = Math.random() < 0.5 ? '#ffd24a' : '#fff3b0';
+        var dist = 110 + Math.random() * 340;
+        var color = colors[Math.floor(Math.random() * colors.length)];
+        var sz = 6 + Math.random() * 10;
         s.style.left = cx + 'px';
         s.style.top = cy + 'px';
         s.style.background = color;
-        s.style.boxShadow = '0 0 12px ' + color;
+        s.style.boxShadow = '0 0 16px ' + color + ', 0 0 30px ' + color;
+        s.style.setProperty('--sz', sz.toFixed(1) + 'px');
         s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
         s.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
         elBigWin.appendChild(s);
         setTimeout(function () {
           if (s.parentNode) { s.parentNode.removeChild(s); }
-        }, 900);
+        }, 1200);
       })();
     }
   }
