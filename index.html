@@ -778,11 +778,12 @@
 
   /* --- ставка --- */
   function changeBet(dir) {
-    if (spinning) { return; }
+    if (spinning || bonusActive) { return; }
     var next = betIndex + dir;
     if (next < 0 || next >= BETS.length) { return; }
     betIndex = next;
     updateHUD(false);
+    sfxClick();
   }
 
   elSpin.addEventListener('click', spin);
