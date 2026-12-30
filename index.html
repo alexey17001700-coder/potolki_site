@@ -1178,9 +1178,123 @@ var elMusic = document.getElementById('music');
     if (isBonus) { openBonus(bet); }
   }
 
+  /* --- крупный выигрыш: накопление суммы, искры, монеты --- */
+  var bigWinActive = false;
+  var elBigWin = document.getElementById('bigwin');
+  var elBigWinNum = document.getElementById('bigwinNum');
+
+  function tierFor(v) {
+    if (v >= 50000) { return 4; }
+    if (v >= 40000) { return 3; }
+    if (v >= 30000) { return 2; }
+    if (v >= 20000) { return 1; }
+    return 0;
+  }
+
+  function setBigNum(v) {
+    elBigWinNum.textContent = fmt(v) + ' 🪙';
+    elBigWinNum.className = 'bigwin-num t' + tierFor(v);
+  }
+
+  function spawnCoins(count) {
+    for (var i = 0; i < count; i++) {
+      (function () {
+        var c = document.createElement('div');
+        c.className = 'coin';
+        c.textContent = '🪙';
+        c.style.left = (Math.random() * 96) + '%';
+        c.style.fontSize = (18 + Math.random() * 20) + 'px';
+        c.style.animationDuration = (1.4 + Math.random() * 1.6) + 's';
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        elBigWin.appendChild(c);
+        setTimeout(function () {
+          if (c.parentNode) { c.parentNode.removeChild(c); }
+        }, 3800);
+      })();
+    }
+  }
+
+  function spawnSparks(count) {
+    var rect = elBigWinNum.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    for (var i = 0; i < count; i++) {
+      (function () {
+        var s = document.createElement('div');
+        s.className = 'spark';
+        var ang = Math.random() * Math.PI * 2;
+        var dist = 90 + Math.random() * 220;
+        var color = Math.random() < 0.5 ? '#ffd24a' : '#fff3b0';
+        s.style.left = cx + 'px';
+        s.style.top = cy + 'px';
+        s.style.background = color;
+        s.style.boxShadow = '0 0 12px ' + color;
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        elBigWin.appendChild(s);
+        setTimeout(function () {
+          if (s.parentNode) { s.parentNode.removeChild(s); }
+        }, 900);
+      })();
+    }
+  }
+
+  function bigWin(total) {
+    if (total < 10000) { return; }
+    bigWinActive = true;
+    elBigWin.classList.add('show');
+    setBigNum(0);
+    sfxFanfare();
+    spawnCoins(30);
+
+    var stops = [];
+    var p = 5000;
+    while (p < total) {
+      stops.push(p);
+      p += (p < 20000) ? 5000 : 10000;
+    }
+    stops.push(total);
+
+    var idx = 0;
+    var prev = 0;
+
+    function nextStop() {
+      if (idx >= stops.length) {
+        setTimeout(function () {
+          elBigWin.classList.remove('show');
+          bigWinActive = false;
+        }, 1400);
+        return;
+      }
+      var target = stops[idx];
+      idx++;
+      var from = prev;
+      var dur = 700;
+      var t0 = Date.now();
+
+      var grow = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / dur);
+        var val = Math.round(from + (target - from) * k);
+        setBigNum(val);
+        if (k >= 1) {
+          clearInterval(grow);
+          prev = target;
+          elBigWinNum.classList.add('pop');
+          setTimeout(function () { elBigWinNum.classList.remove('pop'); }, 360);
+          sfxCoin();
+          spawnSparks(target >= 50000 ? 26 : 16);
+          spawnCoins(target >= 50000 ? 14 : 8);
+          setTimeout(nextStop, 1200);
+        }
+      }, 30);
+    }
+
+    nextStop();
+  }
+
   /* --- ставка --- */
   function changeBet(dir) {
-    if (spinning || bonusActive) { return; }
+    if (spinning || bonusActive || bigWinActive) { return; }
     var next = betIndex + dir;
     if (next < 0 || next >= BETS.length) { return; }
     betIndex = next;
