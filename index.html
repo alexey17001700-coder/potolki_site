@@ -621,12 +621,12 @@
 
   .spark {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: var(--sz, 8px);
+    height: var(--sz, 8px);
     border-radius: 50%;
     background: #ffd24a;
-    box-shadow: 0 0 12px #ffd24a;
-    animation: sparkFly 0.75s ease-out forwards;
+    box-shadow: 0 0 14px #ffd24a;
+    animation: sparkFly 1.05s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
   }
 
   @keyframes sparkFly {
