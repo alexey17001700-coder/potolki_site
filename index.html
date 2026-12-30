@@ -645,9 +645,14 @@
   var SYMBOLS = ['🍒', '🍋', '🍇', '🔔', '💎', '7️⃣'];
   var PAY = { '🔔': 10, '🍇': 7, '🍋': 5, '🍒': 3 };
   var BETS = [10, 25, 50, 100];
-  var JACKPOT_MULT = 250;
-  var CHEST_MULTS = [3, 5, 8, 10, 15, 20];
+  var DEF_WEIGHTS = [25, 25, 20, 15, 10, 5];
+  var DEF_JACKPOT_MULT = 250;
+  var DEF_CHEST_MULTS = [3, 5, 8, 10, 15, 20];
+  var WEIGHTS = DEF_WEIGHTS.slice();
+  var JACKPOT_MULT = DEF_JACKPOT_MULT;
+  var CHEST_MULTS = DEF_CHEST_MULTS.slice();
   var STORAGE_KEY = 'neon_slots_balance';
+  var CFG_KEY = 'neon_slots_cfg';
 
   var balance = 1000;
   var betIndex = 0;
