@@ -590,9 +590,18 @@
     return Math.floor(Math.random() * SYMBOLS.length);
   }
 
+  function fmt(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function jackpotValue() {
+    return BETS[betIndex] * JACKPOT_MULT;
+  }
+
   function updateHUD(bumpBalance) {
-    elBalance.textContent = balance;
-    elBet.textContent = BETS[betIndex];
+    elBalance.textContent = fmt(balance);
+    elBet.textContent = fmt(BETS[betIndex]);
+    elJackpot.textContent = fmt(jackpotValue());
     if (bumpBalance) {
       elBalance.classList.remove('bump');
       void elBalance.offsetWidth;
