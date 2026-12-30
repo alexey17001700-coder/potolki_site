@@ -1176,6 +1176,7 @@ var elMusic = document.getElementById('music');
     elBetUp.disabled = false;
 
     if (isBonus) { openBonus(bet); }
+    if (win >= 10000) { bigWin(win); }
   }
 
   /* --- крупный выигрыш: накопление суммы, искры, монеты --- */
