@@ -920,10 +920,22 @@ var elMusic = document.getElementById('music');
     soundOn = !soundOn;
     try { localStorage.setItem('neon_slots_sound', soundOn ? '1' : '0'); } catch (e) {}
     renderSound();
-    if (soundOn) { sfxClick(); }
+    if (soundOn) { sfxClick(); startMusic(); } else { stopMusic(); }
+  });
+
+  function renderMusic() {
+    elMusic.textContent = musicOn ? '🎵 Музыка: вкл' : '🔇 Музыка: выкл';
+  }
+
+  elMusic.addEventListener('click', function () {
+    musicOn = !musicOn;
+    try { localStorage.setItem('neon_slots_music', musicOn ? '1' : '0'); } catch (e) {}
+    renderMusic();
+    if (musicOn) { sfxClick(); startMusic(); } else { stopMusic(); }
   });
 
   renderSound();
+  renderMusic();
   updateHUD(false);
 })();
 </script>
