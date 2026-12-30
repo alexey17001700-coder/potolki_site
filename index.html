@@ -967,6 +967,8 @@ var elMusic = document.getElementById('music');
     elBalance.textContent = fmt(balance);
     elBet.textContent = fmt(BETS[betIndex]);
     elJackpot.textContent = fmt(jackpotValue());
+    if (elJackpotHint) { elJackpotHint.textContent = '×' + JACKPOT_MULT + ' от ставки · выпадает на 7️⃣ 7️⃣ 7️⃣'; }
+    if (elPayJackpot) { elPayJackpot.textContent = 'ДЖЕКПОТ ×' + JACKPOT_MULT; }
     if (bumpBalance) {
       elBalance.classList.remove('bump');
       void elBalance.offsetWidth;
