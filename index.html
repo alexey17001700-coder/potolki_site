@@ -728,14 +728,25 @@
     var c = SYMBOLS[result[2]];
     var win = 0;
     var text = '';
+    var isJackpot = false;
+    var isBonus = false;
 
     if (a === b && b === c) {
-      var mult = PAY[a] || 3;
-      win = bet * mult;
-      text = '🎉 ТРИ ' + a + ' — ВЫИГРЫШ ' + win + ' 🪙 (×' + mult + ')';
+      if (a === '7️⃣') {
+        isJackpot = true;
+        win = bet * JACKPOT_MULT;
+        text = '💎 ДЖЕКПОТ! ' + fmt(win) + ' 🪙 (×' + JACKPOT_MULT + ' от ставки) 💎';
+      } else if (a === '💎') {
+        isBonus = true;
+        text = '🎁 ТРИ АЛМАЗА — БОНУС ИГРА!';
+      } else {
+        var mult = PAY[a] || 3;
+        win = bet * mult;
+        text = '🎉 ТРИ ' + a + ' — ВЫИГРЫШ ' + fmt(win) + ' 🪙 (×' + mult + ')';
+      }
     } else if (a === b || b === c || a === c) {
       win = Math.floor(bet * 1.5);
-      text = '✨ Два в ряд — ' + win + ' 🪙';
+      text = '✨ Два в ряд — ' + fmt(win) + ' 🪙';
     } else {
       text = '😐 Мимо. Крути ещё!';
     }
@@ -744,9 +755,15 @@
       balance += win;
       setMsg(text, 'win');
       updateHUD(true);
+      if (isJackpot) { sfxJackpot(); } else { sfxWin(); }
+    } else if (isBonus) {
+      setMsg(text, 'win');
+      updateHUD(false);
+      sfxBonus();
     } else {
       setMsg(text, 'lose');
       updateHUD(false);
+      sfxLose();
     }
 
     saveBalance();
@@ -755,6 +772,8 @@
     elSpin.disabled = false;
     elBetDown.disabled = false;
     elBetUp.disabled = false;
+
+    if (isBonus) { openBonus(bet); }
   }
 
   /* --- ставка --- */
