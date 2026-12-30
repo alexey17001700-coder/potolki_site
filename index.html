@@ -677,6 +677,23 @@
   var elRefill = document.getElementById('refill');
   var elSound = document.getElementById('sound');
 var elMusic = document.getElementById('music');
+  var elJackpotHint = document.getElementById('jackpotHint');
+  var elPayJackpot = document.getElementById('payJackpot');
+  var elSettings = document.getElementById('settings');
+  var elSettingsBtn = document.getElementById('settingsBtn');
+  var elSaveSettings = document.getElementById('saveSettings');
+  var elResetSettings = document.getElementById('resetSettings');
+  var elCloseSettings = document.getElementById('closeSettings');
+  var elCfgJackpot = document.getElementById('cfgJackpot');
+  var elCfgChests = document.getElementById('cfgChests');
+  var weightInputs = [];
+  var chanceLabels = [];
+  (function () {
+    for (var i = 0; i < SYMBOLS.length; i++) {
+      weightInputs.push(document.getElementById('w' + i));
+      chanceLabels.push(document.getElementById('c' + i));
+    }
+  })();
   var reels = [
     document.getElementById('r0'),
     document.getElementById('r1'),
