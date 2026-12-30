@@ -540,16 +540,28 @@
   'use strict';
 
   var SYMBOLS = ['🍒', '🍋', '🍇', '🔔', '💎', '7️⃣'];
-  var PAY = { '7️⃣': 50, '💎': 20, '🔔': 10, '🍇': 7, '🍋': 5, '🍒': 3 };
+  var PAY = { '🔔': 10, '🍇': 7, '🍋': 5, '🍒': 3 };
   var BETS = [10, 25, 50, 100];
+  var JACKPOT_MULT = 250;
+  var CHEST_MULTS = [3, 5, 8, 10, 15, 20];
   var STORAGE_KEY = 'neon_slots_balance';
 
   var balance = 1000;
   var betIndex = 0;
   var spinning = false;
 
+  var bonusActive = false;
+  var bonusBet = 0;
+  var bonusSum = 0;
+  var bonusLeft = 0;
+
   var elBalance = document.getElementById('balance');
   var elBet = document.getElementById('bet');
+  var elJackpot = document.getElementById('jackpot');
+  var elBonus = document.getElementById('bonus');
+  var elChests = document.getElementById('chests');
+  var elBonusTotal = document.getElementById('bonusTotal');
+  var elTakeBonus = document.getElementById('takeBonus');
   var elMsg = document.getElementById('msg');
   var elSpin = document.getElementById('spin');
   var elBetDown = document.getElementById('betDown');
