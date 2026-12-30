@@ -713,18 +713,150 @@ var elMusic = document.getElementById('music');
     try { localStorage.setItem(STORAGE_KEY, String(balance)); } catch (e) {}
   }
 
-  function rnd() {
+  /* --- настройки выпадения --- */
+  function loadConfig() {
+    try {
+      var raw = localStorage.getItem(CFG_KEY);
+      if (!raw) { return; }
+      var cfg = JSON.parse(raw);
+      if (cfg && cfg.weights && cfg.weights.length === SYMBOLS.length) {
+        var ok = true;
+        var w = [];
+        for (var i = 0; i < cfg.weights.length; i++) {
+          var v = Number(cfg.weights[i]);
+          if (!isFinite(v) || v < 0) { ok = false; }
+          w.push(Math.floor(v));
+        }
+        if (ok) { WEIGHTS = w; }
+      }
+      if (cfg && isFinite(Number(cfg.jackpotMult)) && Number(cfg.jackpotMult) >= 1) {
+        JACKPOT_MULT = Math.floor(Number(cfg.jackpotMult));
+      }
+      if (cfg && cfg.chestMults && cfg.chestMults.length >= 3) {
+        var arr = [];
+        for (var j = 0; j < cfg.chestMults.length; j++) {
+          var m = Number(cfg.chestMults[j]);
+          if (isFinite(m) && m > 0) { arr.push(Math.floor(m)); }
+        }
+        if (arr.length >= 3) { CHEST_MULTS = arr; }
+      }
+    } catch (e) { /* битый конфиг — играем на стандартных */ }
+  }
+
+  function saveConfig() {
+    try {
+      localStorage.setItem(CFG_KEY, JSON.stringify({
+        weights: WEIGHTS,
+        jackpotMult: JACKPOT_MULT,
+        chestMults: CHEST_MULTS
+      }));
+    } catch (e) {}
+  }
+
+  function pct(w) {
+    var total = 0;
+    for (var i = 0; i < WEIGHTS.length; i++) { total += WEIGHTS[i]; }
+    if (total <= 0) { return '0%'; }
+    return (Math.round(w / total * 1000) / 10) + '%';
+  }
+
+  function renderSettings() {
+    var i;
+    for (i = 0; i < weightInputs.length; i++) {
+      weightInputs[i].value = WEIGHTS[i];
+      chanceLabels[i].textContent = pct(WEIGHTS[i]);
+    }
+    elCfgJackpot.value = JACKPOT_MULT;
+    elCfgChests.value = CHEST_MULTS.join(',');
+  }
+
+  function previewChances() {
+    var vals = [];
     var total = 0;
     var i;
-    for (i = 0; i < WEIGHTS.length; i++) { total += WEIGHTS[i]; }
-    if (total <= 0) { return Math.floor(Math.random() * SYMBOLS.length); }
-    var r = Math.random() * total;
-    var acc = 0;
-    for (i = 0; i < WEIGHTS.length; i++) {
-      acc += WEIGHTS[i];
-      if (r < acc) { return i; }
+    for (i = 0; i < weightInputs.length; i++) {
+      var v = Number(weightInputs[i].value);
+      if (!isFinite(v) || v < 0) { v = 0; }
+      vals.push(v);
+      total += v;
     }
-    return SYMBOLS.length - 1;
+    for (i = 0; i < chanceLabels.length; i++) {
+      chanceLabels[i].textContent = total > 0
+        ? (Math.round(vals[i] / total * 1000) / 10) + '%'
+        : '0%';
+    }
+  }
+
+  function applySettings() {
+    var w = [];
+    var total = 0;
+    var i;
+    for (i = 0; i < weightInputs.length; i++) {
+      var v = Number(weightInputs[i].value);
+      if (!isFinite(v) || v < 0) { v = 0; }
+      v = Math.floor(v);
+      w.push(v);
+      total += v;
+    }
+    if (total <= 0) {
+      setMsg('⚠️ Сумма весов должна быть больше нуля.', 'lose');
+      return;
+    }
+    WEIGHTS = w;
+
+    var jm = Number(elCfgJackpot.value);
+    if (isFinite(jm) && jm >= 1) { JACKPOT_MULT = Math.floor(jm); }
+
+    var parts = String(elCfgChests.value).split(',');
+    var arr = [];
+    for (i = 0; i < parts.length; i++) {
+      var m = Number(parts[i].replace(/\s/g, ''));
+      if (isFinite(m) && m > 0) { arr.push(Math.floor(m)); }
+    }
+    if (arr.length >= 3) { CHEST_MULTS = arr; }
+
+    saveConfig();
+    renderSettings();
+    updateHUD(false);
+    elSettings.classList.remove('show');
+    setMsg('⚙️ Настройки применены. Шанс 💎 ' + pct(WEIGHTS[4]) + ', шанс 7️⃣ ' + pct(WEIGHTS[5]) + '.', 'win');
+    sfxClick();
+  }
+
+  loadConfig();
+
+  elSettingsBtn.addEventListener('click', function () {
+    renderSettings();
+    elSettings.classList.add('show');
+    sfxClick();
+  });
+
+  elCloseSettings.addEventListener('click', function () {
+    elSettings.classList.remove('show');
+    sfxClick();
+  });
+
+  elSaveSettings.addEventListener('click', applySettings);
+
+  elResetSettings.addEventListener('click', function () {
+    WEIGHTS = DEF_WEIGHTS.slice();
+    JACKPOT_MULT = DEF_JACKPOT_MULT;
+    CHEST_MULTS = DEF_CHEST_MULTS.slice();
+    saveConfig();
+    renderSettings();
+    updateHUD(false);
+    setMsg('⚙️ Настройки сброшены на стандартные.', '');
+    sfxClick();
+  });
+
+  (function () {
+    for (var i = 0; i < weightInputs.length; i++) {
+      weightInputs[i].addEventListener('input', previewChances);
+    }
+  })();
+
+  function rnd() {
+    return Math.floor(Math.random() * SYMBOLS.length);
   }
 
   function fmt(n) {
