@@ -617,6 +617,27 @@
   </div>
 </div>
 
+<div class="bonus" id="settings">
+  <div class="bonus-box">
+    <h2>⚙️ НАСТРОЙКИ ВЫПАДЕНИЯ</h2>
+    <p>Вес символа — относительный. Шанс = вес ÷ сумма весов. Больше вес 💎 и 7️⃣ — чаще бонус и джекпот.</p>
+    <div class="settings-row"><label>🍒 Вишня</label><input type="number" id="w0" min="0" max="999" value="25"><span class="settings-chance" id="c0">25%</span></div>
+    <div class="settings-row"><label>🍋 Лимон</label><input type="number" id="w1" min="0" max="999" value="25"><span class="settings-chance" id="c1">25%</span></div>
+    <div class="settings-row"><label>🍇 Виноград</label><input type="number" id="w2" min="0" max="999" value="20"><span class="settings-chance" id="c2">20%</span></div>
+    <div class="settings-row"><label>🔔 Колокол</label><input type="number" id="w3" min="0" max="999" value="15"><span class="settings-chance" id="c3">15%</span></div>
+    <div class="settings-row"><label>💎 Алмаз (бонус)</label><input type="number" id="w4" min="0" max="999" value="10"><span class="settings-chance" id="c4">10%</span></div>
+    <div class="settings-row"><label>7️⃣ Семёрка (джекпот)</label><input type="number" id="w5" min="0" max="999" value="5"><span class="settings-chance" id="c5">5%</span></div>
+    <div class="settings-row"><label>💎 Множитель джекпота</label><input type="number" id="cfgJackpot" min="1" max="9999" value="250"><span class="settings-chance">×</span></div>
+    <div class="settings-row"><label>🎁 Сундуки (через запятую)</label><input type="text" id="cfgChests" value="3,5,8,10,15,20"><span class="settings-chance"></span></div>
+    <div class="settings-actions">
+      <button class="btn-settings gold" id="saveSettings">ПРИМЕНИТЬ</button>
+      <button class="btn-settings" id="resetSettings">СБРОС</button>
+    </div>
+    <button class="btn-settings wide" id="closeSettings">ЗАКРЫТЬ</button>
+    <p class="settings-note">Настройки сохраняются в браузере. Шанс трёх одинаковых = шанс символа в кубе.</p>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
