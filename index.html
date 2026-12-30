@@ -764,6 +764,7 @@ var elMusic = document.getElementById('music');
   }
 
   function finish(result, bet) {
+    stopTicks();
     var a = SYMBOLS[result[0]];
     var b = SYMBOLS[result[1]];
     var c = SYMBOLS[result[2]];
