@@ -713,6 +713,7 @@
           el.textContent = SYMBOLS[result[idx]];
           el.classList.remove('spinning');
           el.classList.add('landed');
+          sfxReelStop();
           setTimeout(function () { el.classList.remove('landed'); }, 420);
 
           if (idx === 2) { finish(result, bet); }
