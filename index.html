@@ -1282,11 +1282,15 @@ var elMusic = document.getElementById('music');
     var prev = 0;
 
     function nextStop() {
+      bwPauseTimer = null;
+      bwPauseFn = null;
       if (idx >= stops.length) {
-        setTimeout(function () {
+        bwPauseFn = function () {
           elBigWin.classList.remove('show');
           bigWinActive = false;
-        }, 1400);
+          bwFinishGrow = null;
+        };
+        bwPauseTimer = setTimeout(bwPauseFn, 1400);
         return;
       }
       var target = stops[idx];
@@ -1294,26 +1298,52 @@ var elMusic = document.getElementById('music');
       var from = prev;
       var dur = 700;
       var t0 = Date.now();
+      var grow = null;
+      var done = false;
 
-      var grow = setInterval(function () {
+      function finishGrow() {
+        if (done) { return; }
+        done = true;
+        if (grow) { clearInterval(grow); grow = null; }
+        bwFinishGrow = null;
+        setBigNum(target);
+        prev = target;
+        elBigWinNum.classList.add('pop');
+        setTimeout(function () { elBigWinNum.classList.remove('pop'); }, 360);
+        sfxCoin();
+        spawnSparks(target >= 50000 ? 26 : 16);
+        spawnCoins(target >= 50000 ? 14 : 8);
+        bwPauseFn = nextStop;
+        bwPauseTimer = setTimeout(nextStop, 1200);
+      }
+
+      bwFinishGrow = finishGrow;
+
+      grow = setInterval(function () {
         var k = Math.min(1, (Date.now() - t0) / dur);
         var val = Math.round(from + (target - from) * k);
         setBigNum(val);
-        if (k >= 1) {
-          clearInterval(grow);
-          prev = target;
-          elBigWinNum.classList.add('pop');
-          setTimeout(function () { elBigWinNum.classList.remove('pop'); }, 360);
-          sfxCoin();
-          spawnSparks(target >= 50000 ? 26 : 16);
-          spawnCoins(target >= 50000 ? 14 : 8);
-          setTimeout(nextStop, 1200);
-        }
+        if (k >= 1) { finishGrow(); }
       }, 30);
     }
 
     nextStop();
   }
+
+  /* --- тап ускоряет пересчёт крупного выигрыша --- */
+  function bigWinTap() {
+    if (!bigWinActive) { return; }
+    if (bwFinishGrow) { bwFinishGrow(); return; }
+    if (bwPauseTimer) {
+      clearTimeout(bwPauseTimer);
+      bwPauseTimer = null;
+      var fn = bwPauseFn;
+      bwPauseFn = null;
+      if (fn) { fn(); }
+    }
+  }
+
+  document.addEventListener('pointerdown', bigWinTap, { passive: true });
 
   /* --- ставка --- */
   function changeBet(dir) {
