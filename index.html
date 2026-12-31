@@ -1036,27 +1036,33 @@ var elMusic = document.getElementById('music');
   }
 
   function sfxFanfare() {
-    /* барабанная дробь */
-    for (var d = 0; d < 6; d++) {
-      tone(90, 0.06, 'sine', 0.05, d * 0.07);
+    /* барабанная дробь — ускоряющийся перекат */
+    for (var d = 0; d < 14; d++) {
+      tone(90 + d * 6, 0.05, 'sine', 0.05, d * 0.045);
     }
     /* восходящее торжественное арпеджио с аккордами */
-    var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093];
-    var t0 = 0.42;
+    var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093, 2637.02];
+    var t0 = 0.66;
     for (var i = 0; i < notes.length; i++) {
-      var t = t0 + i * 0.14;
-      tone(notes[i], 0.34, 'square', 0.075, t);
-      tone(notes[i] * 0.5, 0.34, 'triangle', 0.05, t);
-      tone(notes[i] * 0.75, 0.30, 'sawtooth', 0.022, t);
+      var t = t0 + i * 0.13;
+      tone(notes[i], 0.36, 'square', 0.08, t);
+      tone(notes[i] * 0.5, 0.36, 'triangle', 0.055, t);
+      tone(notes[i] * 0.75, 0.32, 'sawtooth', 0.025, t);
+      tone(notes[i] * 2, 0.20, 'triangle', 0.022, t + 0.02);
     }
-    /* финальный победный аккорд */
-    var end = t0 + notes.length * 0.14;
-    var chord = [523.25, 659.25, 783.99, 1046.5];
+    /* финальный победный аккорд — шире и дольше */
+    var end = t0 + notes.length * 0.13;
+    var chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
     for (var c = 0; c < chord.length; c++) {
-      tone(chord[c], 1.1, 'square', 0.055, end);
-      tone(chord[c] / 2, 1.1, 'triangle', 0.045, end);
+      tone(chord[c], 1.6, 'square', 0.055, end);
+      tone(chord[c] / 2, 1.6, 'triangle', 0.05, end);
     }
-    tone(2093, 0.9, 'triangle', 0.03, end + 0.06);
+    tone(2093, 1.3, 'triangle', 0.032, end + 0.05);
+    tone(2637.02, 1.1, 'triangle', 0.026, end + 0.12);
+    /* фанфарный «взлёт» в конце */
+    tone(1567.98, 0.5, 'sawtooth', 0.03, end + 0.30);
+    tone(2093, 0.5, 'sawtooth', 0.03, end + 0.42);
+    tone(2637.02, 0.7, 'sawtooth', 0.032, end + 0.54);
   }
 
   /* --- тики перебора символов во время вращения --- */
