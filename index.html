@@ -1093,10 +1093,13 @@ var elMusic = document.getElementById('music');
   function musicBeat() {
     if (!musicOn || !soundOn) { return; }
     var i = musicStep % 16;
-    tone(MUSIC_BASS[i], 0.20, 'triangle', 0.026);
-    tone(MUSIC_CHORD[i], 0.16, 'sawtooth', 0.009, 0.01);
-    tone(MUSIC_LEAD[i], 0.13, 'square', 0.011, 0.02);
-    if (i % 2 === 0) { tone(3200, 0.03, 'square', 0.006); }
+    tone(MUSIC_BASS[i], 0.18, 'triangle', 0.028);
+    tone(MUSIC_CHORD[i], 0.15, 'sawtooth', 0.010, 0.01);
+    tone(MUSIC_LEAD[i], 0.12, 'square', 0.013, 0.02);
+    tone(MUSIC_LEAD[i] * 2, 0.09, 'triangle', 0.008, 0.03);
+    if (i % 2 === 0) { tone(3200, 0.03, 'square', 0.007); }
+    if (i % 4 === 2) { tone(190, 0.05, 'square', 0.016); }
+    if (i % 8 === 0) { tone(120, 0.09, 'sine', 0.03); }
     musicStep++;
   }
   function startMusic() {
