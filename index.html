@@ -1105,7 +1105,7 @@ var elMusic = document.getElementById('music');
   function startMusic() {
     if (musicTimer || !musicOn || !soundOn) { return; }
     musicBeat();
-    musicTimer = setInterval(musicBeat, 190);
+    musicTimer = setInterval(musicBeat, 155);
   }
   function stopMusic() {
     if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
