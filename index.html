@@ -1879,10 +1879,10 @@ var elMusic = document.getElementById('music');
         elBigWinNum.classList.add('pop');
         setTimeout(function () { elBigWinNum.classList.remove('pop'); }, 360);
         sfxCoin();
-        spawnSparks(target >= 50000 * s ? 220 : 130);
-        spawnCoins(target >= 50000 * s ? 22 : 12);
+        spawnSparks(target >= 50000 * s ? sparkBig : sparkSmall);
+        spawnCoins(target >= 50000 * s ? coinBig : coinSmall);
         bwPauseFn = nextStop;
-        bwPauseTimer = setTimeout(nextStop, 1200);
+        bwPauseTimer = setTimeout(nextStop, pauseDur);
       }
 
       bwFinishGrow = finishGrow;
