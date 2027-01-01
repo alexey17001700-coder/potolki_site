@@ -1751,8 +1751,6 @@ var elMusic = document.getElementById('music');
   function renderBonusHUD() {
     elBonusTotal.textContent = 'Собрано: ' + fmt(bonusTotal) + ' ₽';
     elBonusAttempts.textContent = 'Попытки: ' + bonusAttempts;
-    elTakeBonus.textContent = 'ЗАБРАТЬ ' + fmt(bonusTotal) + ' ₽';
-    elTakeBonus.disabled = bonusTotal <= 0;
   }
 
   function bonusCellSpin(cell, result, duration, onDone) {
