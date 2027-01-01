@@ -1556,11 +1556,12 @@ var elMusic = document.getElementById('music');
     spawnCoins(45);
     spawnSparks(170);
 
+    var s = BETS[betIndex] / 10;
     var stops = [];
-    var p = 5000;
+    var p = 1000 * s;
     while (p < total) {
       stops.push(p);
-      p += (p < 20000) ? 5000 : 10000;
+      p += (p < 4000 * s) ? 1000 * s : 2000 * s;
     }
     stops.push(total);
 
