@@ -1528,66 +1528,134 @@ var elMusic = document.getElementById('music');
     return arr;
   }
 
+  function coinValue() {
+    var base = Math.max(100, bonusBet);
+    var m = COIN_MULTS[Math.floor(Math.random() * COIN_MULTS.length)];
+    return Math.round(base * m / 100) * 100;
+  }
+
   function openBonus(bet) {
     bonusActive = true;
     bonusBet = bet;
-    bonusSum = 0;
-    bonusLeft = 3;
+    bonusTotal = 0;
+    bonusAttempts = 3;
+    bonusSpinning = false;
+    bonusCells = [];
 
-    elChests.innerHTML = '';
-    var pool = shuffle(CHEST_MULTS.slice()).slice(0, 3);
+    elBGrid.innerHTML = '';
 
-    for (var i = 0; i < 3; i++) {
-      var btn = document.createElement('button');
-      btn.className = 'chest';
-      btn.type = 'button';
-      btn.textContent = '🎁';
-      btn.setAttribute('data-mult', String(pool[i]));
-      btn.addEventListener('click', onChestClick);
-      elChests.appendChild(btn);
+    var kinds = [];
+    var i, j;
+    for (i = 0; i < JACKPOTS.length; i++) {
+      for (j = 0; j < 3; j++) { kinds.push(JACKPOTS[i]); }
+    }
+    while (kinds.length < 30) { kinds.push(null); }
+    kinds = shuffle(kinds);
+
+    for (i = 0; i < 30; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'bcell';
+      cell.textContent = '·';
+      bonusCells.push({ el: cell, kind: kinds[i], taken: false });
+      elBGrid.appendChild(cell);
     }
 
-    elBonusTotal.textContent = 'Собрано: ×0';
-    elTakeBonus.disabled = true;
-    elTakeBonus.textContent = 'ЗАБРАТЬ 0 🪙';
+    renderBonusHUD();
+    elBonusSpin.disabled = false;
     elBonus.classList.add('show');
   }
 
-  function onChestClick(ev) {
-    var btn = ev.currentTarget;
-    if (!bonusActive || btn.classList.contains('opened')) { return; }
+  function renderBonusHUD() {
+    elBonusTotal.textContent = 'Собрано: ' + fmt(bonusTotal) + ' ₽';
+    elBonusAttempts.textContent = 'Попытки: ' + bonusAttempts;
+    elTakeBonus.textContent = 'ЗАБРАТЬ ' + fmt(bonusTotal) + ' ₽';
+    elTakeBonus.disabled = bonusTotal <= 0;
+  }
 
-    var mult = parseInt(btn.getAttribute('data-mult'), 10);
-    btn.classList.add('opened');
-    btn.textContent = '×' + mult;
+  function bonusSpinAll() {
+    if (!bonusActive || bonusSpinning || bonusAttempts <= 0) { return; }
 
-    bonusSum += mult;
-    bonusLeft -= 1;
-    sfxChest();
+    bonusSpinning = true;
+    elBonusSpin.disabled = true;
+    bonusAttempts -= 1;
+    elBonusAttempts.textContent = 'Попытки: ' + bonusAttempts;
 
-    elBonusTotal.textContent = 'Собрано: ×' + bonusSum;
-    elTakeBonus.textContent = 'ЗАБРАТЬ ' + fmt(bonusBet * bonusSum) + ' 🪙';
-
-    if (bonusLeft === 0) {
-      elTakeBonus.disabled = false;
-      sfxWin();
+    var free = [];
+    var i;
+    for (i = 0; i < bonusCells.length; i++) {
+      if (!bonusCells[i].taken) { free.push(bonusCells[i]); }
     }
+
+    for (i = 0; i < free.length; i++) {
+      free[i].el.classList.add('spin');
+      free[i].el.textContent = '🪙';
+    }
+    sfxClick();
+
+    setTimeout(function () {
+      var got = 0;
+      for (var k = 0; k < free.length; k++) {
+        var c = free[k];
+        c.el.classList.remove('spin');
+        if (Math.random() < COIN_CHANCE) {
+          c.taken = true;
+          got += 1;
+          if (c.kind) {
+            c.el.className = 'bcell jack ' + c.kind.color;
+            c.el.innerHTML = '<span class="bcell-ico">🎲</span><span class="bcell-sum">' + fmt(c.kind.sum) + '</span>';
+            bonusTotal += c.kind.sum;
+          } else {
+            var v = coinValue();
+            c.el.className = 'bcell coin';
+            c.el.innerHTML = '<span class="bcell-ico">🪙</span><span class="bcell-sum">' + fmt(v) + '</span>';
+            bonusTotal += v;
+          }
+        } else {
+          c.el.textContent = '·';
+        }
+      }
+
+      if (got > 0) {
+        bonusAttempts = 3;
+        sfxCoin();
+      } else {
+        sfxLose();
+      }
+
+      renderBonusHUD();
+      bonusSpinning = false;
+
+      if (bonusAttempts <= 0) {
+        elBonusSpin.disabled = true;
+        if (bonusTotal > 0) { sfxWin(); }
+      } else {
+        elBonusSpin.disabled = false;
+      }
+    }, 900);
   }
 
   function takeBonus() {
-    if (!bonusActive || bonusLeft > 0) { return; }
-    var total = bonusBet * bonusSum;
-    balance += total;
+    if (!bonusActive || bonusSpinning || bonusTotal <= 0) { return; }
+
+    balance += bonusTotal;
     saveBalance();
     updateHUD(true);
-    setMsg('🎁 Бонус: +' + fmt(total) + ' 🪙 (×' + bonusSum + ' от ставки)', 'win');
+    setMsg('🎁 Бонус: +' + fmt(bonusTotal) + ' ₽', 'win');
     sfxJackpot();
 
     bonusActive = false;
     elBonus.classList.remove('show');
   }
 
+  function closeBonus() {
+    if (bonusSpinning) { return; }
+    bonusActive = false;
+    elBonus.classList.remove('show');
+  }
+
+  elBonusSpin.addEventListener('click', bonusSpinAll);
   elTakeBonus.addEventListener('click', takeBonus);
+  elCloseBonus.addEventListener('click', closeBonus);
 
   /* --- переключатель звука --- */
   function renderSound() {
