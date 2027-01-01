@@ -1275,6 +1275,8 @@ var elMusic = document.getElementById('music');
   var bwPauseTimer = null;   // таймер паузы между остановками
   var bwPauseFn = null;      // что вызвать после паузы
 
+  var WIN_NAMES = ['BIG WIN', 'MEGA WIN', 'SUPER MEGA', 'EPIC WIN', 'LEGENDARY WIN'];
+
   function tierFor(v) {
     if (v >= 50000) { return 4; }
     if (v >= 40000) { return 3; }
@@ -1284,8 +1286,10 @@ var elMusic = document.getElementById('music');
   }
 
   function setBigNum(v) {
+    var t = tierFor(v);
     elBigWinNum.textContent = fmt(v) + ' 🪙';
-    elBigWinNum.className = 'bigwin-num t' + tierFor(v);
+    elBigWinNum.className = 'bigwin-num t' + t;
+    elBigWinLabel.textContent = WIN_NAMES[t];
   }
 
   function spawnCoins(count) {
