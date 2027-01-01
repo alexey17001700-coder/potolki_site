@@ -2175,15 +2175,7 @@ var elMusic = document.getElementById('music');
     }
   }
 
-  function closeBonus() {
-    if (bonusSpinning) { return; }
-    bonusActive = false;
-    stopTicker();
-    elBonus.classList.remove('show');
-  }
-
-  elBonusSpin.addEventListener('click', bonusSpinAll);
-  elCloseBonus.addEventListener('click', closeBonus);
+  function closeBonusRemoved() { return; }
 
   /* --- переключатель звука --- */
   function renderSound() {
