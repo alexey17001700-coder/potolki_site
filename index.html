@@ -1814,6 +1814,7 @@ var elMusic = document.getElementById('music');
     if (bonusAttempts <= 0) {
       elBonusSpin.disabled = true;
       if (bonusTotal > 0) { sfxWin(); }
+      setTimeout(finishBonus, 900);
     } else {
       elBonusSpin.disabled = false;
     }
