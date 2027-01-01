@@ -1131,7 +1131,8 @@ var elMusic = document.getElementById('music');
   elResetSettings.addEventListener('click', function () {
     WEIGHTS = DEF_WEIGHTS.slice();
     JACKPOT_MULT = DEF_JACKPOT_MULT;
-    CHEST_MULTS = DEF_CHEST_MULTS.slice();
+    COIN_CHANCE_PCT = DEF_COIN_CHANCE;
+    COIN_CHANCE = DEF_COIN_CHANCE / 100;
     saveConfig();
     renderSettings();
     updateHUD(false);
