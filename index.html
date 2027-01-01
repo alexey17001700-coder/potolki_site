@@ -941,12 +941,13 @@
   var bonusCells = [];
 
   var JACKPOTS = [
-    { color: 'green', sum: 20000 },
-    { color: 'blue', sum: 50000 },
-    { color: 'purple', sum: 500000 }
+    { color: 'green', sum: 20000, need: 3 },
+    { color: 'blue', sum: 50000, need: 3 },
+    { color: 'purple', sum: 500000, need: 3 }
   ];
-  var COIN_MULTS = [1, 2, 3, 5, 8, 13, 21];
+  var COIN_VALUES = [100, 200, 500, 1000, 2000, 5000, 10000, 25000, 50000];
   var COIN_CHANCE = 0.06;
+  var JACK_CHANCE = 0.02;
 
   var elBalance = document.getElementById('balance');
   var elBet = document.getElementById('bet');
