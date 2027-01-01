@@ -2049,6 +2049,14 @@ var elMusic = document.getElementById('music');
     setTimeout(function () { onDone(); }, duration);
   }
 
+  function bonusAllTaken() {
+    var i;
+    for (i = 0; i < bonusCells.length; i++) {
+      if (!bonusCells[i].taken) { return false; }
+    }
+    return bonusCells.length > 0;
+  }
+
   function afterBonusSpin(got) {
     var i, jp, awarded = false;
     for (i = 0; i < JACKPOTS.length; i++) {
