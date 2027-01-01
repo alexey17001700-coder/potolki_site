@@ -2085,28 +2085,27 @@ var elMusic = document.getElementById('music');
   function bonusSpinAll() {
     if (!bonusActive || bonusSpinning || bonusAttempts <= 0) { return; }
 
-    bonusSpinning = true;
-    elBonusSpin.disabled = true;
-    bonusAttempts -= 1;
-    elBonusAttempts.textContent = 'Попытки: ' + bonusAttempts;
-
     var free = [];
     var i;
     for (i = 0; i < bonusCells.length; i++) {
       if (!bonusCells[i].taken) { free.push(bonusCells[i]); }
     }
 
+    if (free.length === 0) {
+      finishBonus();
+      return;
+    }
+
+    bonusSpinning = true;
+    elBonusSpin.disabled = true;
+    bonusAttempts -= 1;
+    elBonusAttempts.textContent = 'Попытки: ' + bonusAttempts;
+
     sfxClick();
     startTicks();
 
     var got = 0;
     var pending = free.length;
-
-    if (pending === 0) {
-      stopTicks();
-      afterBonusSpin(0);
-      return;
-    }
 
     function oneDone() {
       pending -= 1;
