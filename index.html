@@ -1882,18 +1882,24 @@ var elMusic = document.getElementById('music');
     }
   }
 
-  function takeBonus() {
-    if (!bonusActive || bonusSpinning || bonusTotal <= 0) { return; }
-
-    balance += bonusTotal;
-    saveBalance();
-    updateHUD(true);
-    setMsg('🎁 Бонус: +' + fmt(bonusTotal) + ' ₽', 'win');
-    sfxJackpot();
+  function finishBonus() {
+    if (!bonusActive) { return; }
 
     bonusActive = false;
     stopTicker();
     elBonus.classList.remove('show');
+
+    if (bonusTotal > 0) {
+      var won = bonusTotal;
+      balance += won;
+      saveBalance();
+      updateHUD(true);
+      setMsg('🎁 Бонус: +' + fmt(won) + ' ₽', 'win');
+      sfxJackpot();
+      bigWin(won);
+    } else {
+      setMsg('Попытки кончились — выигрыша нет', 'lose');
+    }
   }
 
   function closeBonus() {
