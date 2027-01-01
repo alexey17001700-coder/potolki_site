@@ -2217,6 +2217,13 @@ var elMusic = document.getElementById('music');
     if (musicOn) { sfxClick(); startMusic(); } else { stopMusic(); }
   });
 
+  elWheel = document.getElementById('wheel');
+  elFlask = document.getElementById('flask');
+  elFlaskScale = document.getElementById('flaskScale');
+  buildWheel();
+  buildFlaskScale();
+  loadStak();
+
   renderSound();
   renderMusic();
   updateHUD(false);
