@@ -94,6 +94,141 @@
     z-index: 1;
   }
 
+  /* ===== Колесо-рулетка (видна верхняя половина) ===== */
+  .wheel-wrap {
+    position: relative;
+    height: 60px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .wheel {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #16202f, #05070d 72%);
+    border: 3px solid #ffd24a;
+    box-shadow:
+      0 0 18px rgba(255, 210, 74, 0.55),
+      0 0 26px rgba(0, 229, 255, 0.25) inset;
+    transition: transform 1.4s cubic-bezier(0.15, 0.85, 0.2, 1);
+    will-change: transform;
+  }
+
+  .wheel-seg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 14px;
+    margin: -7px 0 0 -20px;
+    line-height: 14px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #9fd8ff;
+    text-shadow: 0 0 8px currentColor;
+  }
+
+  .wheel-seg.big { color: #ffd24a; }
+  .wheel-seg.bonus { color: #b45cff; }
+  .wheel-seg.stak { color: #00ff9d; }
+  .wheel-seg.zero { color: #6b7a8c; }
+
+  .wheel-lamp {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: #ffd24a;
+    box-shadow: 0 0 9px #ffd24a;
+    animation: lampBlink 0.9s infinite;
+  }
+
+  @keyframes lampBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.12; }
+  }
+
+  .wheel-arrow {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin-left: -9px;
+    font-size: 16px;
+    line-height: 16px;
+    color: #ffd24a;
+    text-shadow: 0 0 10px #ffd24a;
+    z-index: 3;
+  }
+
+  /* ===== Колба силы слева от слота ===== */
+  .stage {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .flask-col {
+    display: flex;
+    gap: 3px;
+    align-items: stretch;
+  }
+
+  .flask {
+    position: relative;
+    width: 26px;
+    border-radius: 9px 9px 14px 14px;
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0.05), rgba(0, 229, 255, 0.16));
+    border: 1px solid rgba(0, 229, 255, 0.45);
+    box-shadow:
+      0 0 12px rgba(0, 229, 255, 0.22) inset,
+      0 0 10px rgba(0, 229, 255, 0.18);
+    overflow: hidden;
+  }
+
+  .flask::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 5px;
+    bottom: 5px;
+    width: 4px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.02));
+  }
+
+  .flask-die {
+    position: absolute;
+    left: 50%;
+    margin-left: -8px;
+    font-size: 15px;
+    line-height: 15px;
+    animation: dieDrop 0.45s ease-out;
+  }
+
+  @keyframes dieDrop {
+    from { transform: translateY(-24px) scale(0.5); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .flask-scale {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    font-size: 8px;
+    line-height: 1;
+    color: #6fd3ff;
+    padding: 1px 0;
+  }
+
   /* ===== Экран с барабанами ===== */
   .screen {
     background: linear-gradient(180deg, #0a0f18, #05070d);
