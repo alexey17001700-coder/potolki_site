@@ -867,7 +867,16 @@
 <div class="bonus" id="bonus">
   <div class="bonus-box">
     <h2>🎁 БОНУС ИГРА</h2>
-    <p>30 клеток: 5 вертикально + 25 горизонтально. Монетка остаётся на месте до конца игры и возвращает все 3 попытки. Три пустых спина подряд — выигрыша нет.</p>
+    <div class="bticker">
+      <div class="bticker-line" id="tick1"></div>
+      <div class="bticker-line" id="tick2"></div>
+    </div>
+    <div class="bjack-row">
+      <div class="bjack-plate green" id="plateGreen">🟢 ДЖЕКПОТ<br>20 000 ₽</div>
+      <div class="bjack-plate blue" id="plateBlue">🔵 ДЖЕКПОТ<br>50 000 ₽</div>
+      <div class="bjack-plate purple" id="platePurple">🟣 ДЖЕКПОТ<br>500 000 ₽</div>
+    </div>
+    <p>30 клеток крутятся как барабаны: 5 пустых + 1 монетка. Монетка остаётся на месте до конца игры и возвращает все 3 попытки. Три пустых спина подряд — выигрыша нет. Три кубика одного цвета = джекпот этого цвета.</p>
     <div class="bgrid" id="bgrid"></div>
     <div class="bonus-total" id="bonusTotal">Собрано: 0 ₽</div>
     <div class="bonus-total" id="bonusAttempts">Попытки: 3</div>
