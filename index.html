@@ -1192,22 +1192,47 @@ var elMusic = document.getElementById('music');
         el.classList.remove('landed');
         el.classList.add('spinning');
 
-        var iv = setInterval(function () {
-          el.textContent = SYMBOLS[rnd()];
-        }, 70);
-
-        setTimeout(function () {
-          clearInterval(iv);
-          el.textContent = SYMBOLS[result[idx]];
+        spinReel(el, result[idx], delays[idx], function () {
           el.classList.remove('spinning');
           el.classList.add('landed');
           sfxReelStop();
           setTimeout(function () { el.classList.remove('landed'); }, 420);
 
           if (idx === 2) { finish(result, bet); }
-        }, delays[idx]);
+        });
       })(i);
     }
+  }
+
+  /* --- физичное вращение барабана: лента символов едет вниз --- */
+  function spinReel(el, resultIdx, duration, onDone) {
+    var strip = el.querySelector('.reel-strip');
+    if (!strip) { onDone(); return; }
+    var h = el.clientHeight || 96;
+    var cells = [];
+    var i;
+
+    for (i = 0; i < 14; i++) { cells.push(SYMBOLS[rnd()]); }
+    cells.push(SYMBOLS[resultIdx]);
+
+    strip.innerHTML = '';
+    for (i = 0; i < cells.length; i++) {
+      var c = document.createElement('div');
+      c.className = 'reel-cell';
+      c.style.height = h + 'px';
+      c.textContent = cells[i];
+      strip.appendChild(c);
+    }
+
+    strip.style.transition = 'none';
+    strip.style.transform = 'translateY(0px)';
+    void strip.offsetHeight;
+
+    var dist = (cells.length - 1) * h;
+    strip.style.transition = 'transform ' + duration + 'ms cubic-bezier(0.18, 0.86, 0.22, 1)';
+    strip.style.transform = 'translateY(-' + dist + 'px)';
+
+    setTimeout(function () { onDone(); }, duration);
   }
 
   function finish(result, bet) {
