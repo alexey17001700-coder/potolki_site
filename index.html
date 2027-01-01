@@ -822,8 +822,18 @@
 
   var bonusActive = false;
   var bonusBet = 0;
-  var bonusSum = 0;
-  var bonusLeft = 0;
+  var bonusTotal = 0;
+  var bonusAttempts = 3;
+  var bonusSpinning = false;
+  var bonusCells = [];
+
+  var JACKPOTS = [
+    { color: 'green', sum: 20000 },
+    { color: 'blue', sum: 50000 },
+    { color: 'purple', sum: 500000 }
+  ];
+  var COIN_MULTS = [1, 2, 3, 5, 8, 13, 21];
+  var COIN_CHANCE = 0.06;
 
   var elBalance = document.getElementById('balance');
   var elBet = document.getElementById('bet');
