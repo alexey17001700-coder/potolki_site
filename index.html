@@ -763,10 +763,13 @@
 <div class="bonus" id="bonus">
   <div class="bonus-box">
     <h2>🎁 БОНУС ИГРА</h2>
-    <p>Открой 3 сундука. Множители суммируются и умножаются на твою ставку.</p>
-    <div class="chests" id="chests"></div>
-    <div class="bonus-total" id="bonusTotal">Собрано: ×0</div>
-    <button class="btn-take" id="takeBonus" disabled>ЗАБРАТЬ 0 🪙</button>
+    <p>30 клеток: 5 вертикально + 25 горизонтально. Монетка остаётся на месте до конца игры и возвращает все 3 попытки. Три пустых спина подряд — выигрыша нет.</p>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="bonus-total" id="bonusTotal">Собрано: 0 ₽</div>
+    <div class="bonus-total" id="bonusAttempts">Попытки: 3</div>
+    <button class="btn-take" id="bonusSpin">КРУТИТЬ 🎰</button>
+    <button class="btn-take" id="takeBonus" disabled>ЗАБРАТЬ 0 ₽</button>
+    <button class="btn-settings wide" id="closeBonus">ЗАКРЫТЬ</button>
   </div>
 </div>
 
