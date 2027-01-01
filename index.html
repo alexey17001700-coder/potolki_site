@@ -503,13 +503,14 @@
   .bgrid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 46px;
     gap: 5px;
     margin-bottom: 12px;
   }
 
   .bcell {
     position: relative;
-    aspect-ratio: 1 / 1;
+    height: 46px;
     overflow: hidden;
     background: radial-gradient(circle at 50% 30%, #1b2436, #070a11 70%);
     border: 2px solid rgba(0, 229, 255, 0.3);
