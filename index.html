@@ -2081,7 +2081,7 @@ var elMusic = document.getElementById('music');
     renderPlates();
     bonusSpinning = false;
 
-    if (bonusAttempts <= 0) {
+    if (bonusAttempts <= 0 || bonusAllTaken()) {
       elBonusSpin.disabled = true;
       if (bonusTotal > 0) { sfxWin(); }
       setTimeout(finishBonus, 900);
