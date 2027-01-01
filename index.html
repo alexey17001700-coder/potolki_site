@@ -1099,13 +1099,11 @@ var elMusic = document.getElementById('music');
     var jm = Number(elCfgJackpot.value);
     if (isFinite(jm) && jm >= 1) { JACKPOT_MULT = Math.floor(jm); }
 
-    var parts = String(elCfgChests.value).split(',');
-    var arr = [];
-    for (i = 0; i < parts.length; i++) {
-      var m = Number(parts[i].replace(/\s/g, ''));
-      if (isFinite(m) && m > 0) { arr.push(Math.floor(m)); }
+    var cc = Number(elCfgCoinChance.value);
+    if (isFinite(cc) && cc >= 0) {
+      COIN_CHANCE_PCT = Math.min(100, cc);
+      COIN_CHANCE = COIN_CHANCE_PCT / 100;
     }
-    if (arr.length >= 3) { CHEST_MULTS = arr; }
 
     saveConfig();
     renderSettings();
