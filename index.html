@@ -1111,6 +1111,12 @@ var elMusic = document.getElementById('music');
       COIN_CHANCE = COIN_CHANCE_PCT / 100;
     }
 
+    var jc = Number(elCfgJackChance.value);
+    if (isFinite(jc) && jc >= 0) {
+      JACK_CHANCE_PCT = Math.min(100, jc);
+      JACK_CHANCE = JACK_CHANCE_PCT / 100;
+    }
+
     saveConfig();
     renderSettings();
     updateHUD(false);
