@@ -1032,6 +1032,10 @@ var elMusic = document.getElementById('music');
         COIN_CHANCE_PCT = Math.min(100, Number(cfg.coinChance));
         COIN_CHANCE = COIN_CHANCE_PCT / 100;
       }
+      if (cfg && isFinite(Number(cfg.jackChance)) && Number(cfg.jackChance) >= 0) {
+        JACK_CHANCE_PCT = Math.min(100, Number(cfg.jackChance));
+        JACK_CHANCE = JACK_CHANCE_PCT / 100;
+      }
     } catch (e) { /* битый конфиг — играем на стандартных */ }
   }
 
