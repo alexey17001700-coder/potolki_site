@@ -1964,7 +1964,13 @@ var elMusic = document.getElementById('music');
     if (tickerTimer) { clearInterval(tickerTimer); tickerTimer = null; }
   }
 
-  function openBonus(bet) {
+  function openBonus(bet, mode) {
+    bonusMode = (mode === 'dice') ? 'dice' : 'normal';
+    if (bonusMode === 'dice') {
+      stakPct = 0;
+      try { localStorage.setItem(STAK_KEY, '0'); } catch (e) {}
+      renderFlask();
+    }
     bonusActive = true;
     bonusBet = bet;
     bonusTotal = 0;
