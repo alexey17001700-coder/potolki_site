@@ -1271,6 +1271,12 @@ var elMusic = document.getElementById('music');
       JACK_CHANCE = JACK_CHANCE_PCT / 100;
     }
 
+    var dc = Number(elCfgDiceChance.value);
+    if (isFinite(dc) && dc >= 0) {
+      DICE_CHANCE_PCT = Math.min(100, dc);
+      DICE_CHANCE = DICE_CHANCE_PCT / 100;
+    }
+
     saveConfig();
     renderSettings();
     updateHUD(false);
