@@ -1835,6 +1835,17 @@ var elMusic = document.getElementById('music');
     }
     stops.push(total);
 
+    // авто-ускорение шоу для больших сумм: чем больше остановок, тем быстрее
+    var nStops = stops.length;
+    var speed = nStops > 8 ? nStops / 8 : 1;
+    var growDur = Math.max(120, Math.round(700 / speed));
+    var pauseDur = Math.max(150, Math.round(1200 / speed));
+    var closeDur = Math.max(700, Math.round(1400 / speed));
+    var sparkBig = Math.max(30, Math.round(220 / speed));
+    var sparkSmall = Math.max(24, Math.round(130 / speed));
+    var coinBig = Math.max(6, Math.round(22 / speed));
+    var coinSmall = Math.max(4, Math.round(12 / speed));
+
     var idx = 0;
     var prev = 0;
 
