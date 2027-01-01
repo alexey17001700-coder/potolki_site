@@ -1543,8 +1543,12 @@ var elMusic = document.getElementById('music');
     }
   }
 
+  function bigWinMin() {
+    return BETS[betIndex] * 200;
+  }
+
   function bigWin(total) {
-    if (total < 10000) { return; }
+    if (total < bigWinMin()) { return; }
     bigWinActive = true;
     elBigWin.classList.add('show');
     setBigNum(0);
