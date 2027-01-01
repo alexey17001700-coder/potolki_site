@@ -1028,13 +1028,9 @@ var elMusic = document.getElementById('music');
       if (cfg && isFinite(Number(cfg.jackpotMult)) && Number(cfg.jackpotMult) >= 1) {
         JACKPOT_MULT = Math.floor(Number(cfg.jackpotMult));
       }
-      if (cfg && cfg.chestMults && cfg.chestMults.length >= 3) {
-        var arr = [];
-        for (var j = 0; j < cfg.chestMults.length; j++) {
-          var m = Number(cfg.chestMults[j]);
-          if (isFinite(m) && m > 0) { arr.push(Math.floor(m)); }
-        }
-        if (arr.length >= 3) { CHEST_MULTS = arr; }
+      if (cfg && isFinite(Number(cfg.coinChance)) && Number(cfg.coinChance) >= 0) {
+        COIN_CHANCE_PCT = Math.min(100, Number(cfg.coinChance));
+        COIN_CHANCE = COIN_CHANCE_PCT / 100;
       }
     } catch (e) { /* битый конфиг — играем на стандартных */ }
   }
