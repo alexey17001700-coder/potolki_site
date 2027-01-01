@@ -1479,6 +1479,88 @@ var elMusic = document.getElementById('music');
     }
   }
 
+  /* --- колесо-рулетка --- */
+  var WHEEL_SEGS = ['x2', 'x5', 'x100', '0', 'bonus', 'stak', 'x2', 'x5', 'x100', '0', 'bonus', 'stak'];
+  var WHEEL_LABEL = { 'x2': '×2', 'x5': '×5', 'x100': '×100', '0': '0', 'bonus': 'BONUS', 'stak': 'STAK' };
+  var wheelRot = 0;
+  var wheelResult = null;
+  var elWheel = document.getElementById('wheel');
+
+  function buildWheel() {
+    var i, seg, lamp, s;
+    for (i = 0; i < WHEEL_SEGS.length; i++) {
+      s = WHEEL_SEGS[i];
+      seg = document.createElement('div');
+      seg.className = 'wheel-seg' + (s === 'x100' ? ' big' : '') +
+        (s === 'bonus' ? ' bonus' : '') + (s === 'stak' ? ' stak' : '') +
+        (s === '0' ? ' zero' : '');
+      seg.textContent = WHEEL_LABEL[s];
+      seg.style.transform = 'rotate(' + (i * 30) + 'deg) translateY(-42px)';
+      elWheel.appendChild(seg);
+    }
+    for (i = 0; i < 12; i++) {
+      lamp = document.createElement('div');
+      lamp.className = 'wheel-lamp';
+      lamp.style.transform = 'rotate(' + (i * 30 + 15) + 'deg) translateY(-56px)';
+      lamp.style.animationDelay = (i * 0.08) + 's';
+      elWheel.appendChild(lamp);
+    }
+  }
+
+  function spinWheel() {
+    var idx = Math.floor(Math.random() * WHEEL_SEGS.length);
+    var target = -(idx * 30);
+    var cur = ((wheelRot % 360) + 360) % 360;
+    var delta = ((target - cur) % 360 + 360) % 360;
+    wheelRot += 1080 + delta;
+    elWheel.style.transform = 'rotate(' + wheelRot + 'deg)';
+    wheelResult = WHEEL_SEGS[idx];
+    return wheelResult;
+  }
+
+  /* --- колба силы --- */
+  var STAK_KEY = 'neon_slots_stak';
+  var stakPct = 0;
+  var elFlask = document.getElementById('flask');
+  var elFlaskScale = document.getElementById('flaskScale');
+
+  function buildFlaskScale() {
+    var i, s;
+    for (i = 0; i <= 10; i++) {
+      s = document.createElement('span');
+      s.textContent = (i * 10) + '%';
+      elFlaskScale.appendChild(s);
+    }
+  }
+
+  function renderFlask() {
+    var i, die, n = Math.floor(stakPct / 10);
+    elFlask.innerHTML = '';
+    for (i = 1; i <= n; i++) {
+      die = document.createElement('div');
+      die.className = 'flask-die';
+      die.textContent = '🎲';
+      die.style.bottom = ((i - 1) * 10 + 1) + '%';
+      elFlask.appendChild(die);
+    }
+  }
+
+  function addStak() {
+    stakPct += 10;
+    if (stakPct > 100) { stakPct = 100; }
+    try { localStorage.setItem(STAK_KEY, String(stakPct)); } catch (e) {}
+    renderFlask();
+    return stakPct;
+  }
+
+  function loadStak() {
+    try {
+      var v = parseInt(localStorage.getItem(STAK_KEY), 10);
+      if (!isNaN(v) && v >= 0 && v <= 100) { stakPct = v; }
+    } catch (e) {}
+    renderFlask();
+  }
+
   function setMsg(text, type) {
     elMsg.textContent = text;
     elMsg.className = 'msg' + (type ? ' ' + type : '');
