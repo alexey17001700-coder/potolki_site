@@ -1714,7 +1714,13 @@ var elMusic = document.getElementById('music');
     elBetDown.disabled = false;
     elBetUp.disabled = false;
 
-    if (isBonus) { openBonus(bet); }
+    if (stakFull) {
+      stakFull = false;
+      setMsg('🎲 КОЛБА ПОЛНА — КУБИКОВАЯ ИГРА!', 'win');
+      openBonus(bet, 'dice');
+    } else if (isBonus) {
+      openBonus(bet);
+    }
     bigWin(win);
   }
 
