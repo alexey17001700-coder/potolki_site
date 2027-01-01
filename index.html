@@ -939,6 +939,8 @@
   var bonusAttempts = 3;
   var bonusSpinning = false;
   var bonusCells = [];
+  var bonusJackCount = { green: 0, blue: 0, purple: 0 };
+  var bonusAwarded = { green: false, blue: false, purple: false };
 
   var JACKPOTS = [
     { color: 'green', sum: 20000, need: 3 },
