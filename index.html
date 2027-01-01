@@ -1556,6 +1556,7 @@ var elMusic = document.getElementById('music');
     if (stakPct > 100) { stakPct = 100; }
     try { localStorage.setItem(STAK_KEY, String(stakPct)); } catch (e) {}
     renderFlask();
+    if (stakPct >= 100) { stakFull = true; }
     return stakPct;
   }
 
