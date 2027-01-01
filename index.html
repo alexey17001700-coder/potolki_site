@@ -1671,6 +1671,20 @@ var elMusic = document.getElementById('music');
       text = '😐 Мимо. Крути ещё!';
     }
 
+    /* --- эффект колеса-рулетки --- */
+    var w = wheelResult;
+    if (w === 'x2' || w === 'x5' || w === 'x100') {
+      var wm = (w === 'x2') ? 2 : (w === 'x5') ? 5 : 100;
+      win *= wm;
+      text = '🎡 ' + WHEEL_LABEL[w] + ' · ' + text;
+    } else if (w === 'bonus') {
+      isBonus = true;
+      text = '🎡 BONUS · ' + text;
+    } else if (w === 'stak') {
+      text = text + ' · 🎡 STAK ' + addStak() + '%';
+    }
+    wheelResult = null;
+
     if (win > 0) {
       balance += win;
       setMsg(text, 'win');
