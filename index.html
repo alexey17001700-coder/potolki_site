@@ -1630,14 +1630,6 @@ var elMusic = document.getElementById('music');
   });
 
   /* --- бонусная игра --- */
-  function shuffle(arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-    }
-    return arr;
-  }
-
   function coinValue() {
     var scale = Math.max(1, bonusBet / 10);
     var base = COIN_VALUES[Math.floor(Math.random() * COIN_VALUES.length)];
