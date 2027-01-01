@@ -2118,7 +2118,12 @@ var elMusic = document.getElementById('music');
       (function (cell, idx) {
         var r = Math.random();
         var result = null;
-        if (r < JACK_CHANCE) {
+        if (bonusMode === 'dice') {
+          if (r < DICE_CHANCE) {
+            var jpd = JACKPOTS[Math.floor(Math.random() * JACKPOTS.length)];
+            result = { type: 'jack', color: jpd.color };
+          }
+        } else if (r < JACK_CHANCE) {
           var jp = JACKPOTS[Math.floor(Math.random() * JACKPOTS.length)];
           result = { type: 'jack', color: jp.color };
         } else if (r < JACK_CHANCE + COIN_CHANCE) {
